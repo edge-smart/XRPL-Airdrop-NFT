@@ -28,30 +28,53 @@ const runAirdrop = async () => {
 	var checked = [];
 
 	// Get wallet from provided Seed and connect to XRPL
-	const wallet = xrpl.Wallet.fromSeed(settings.seed);
+	let wallet;
+	try {
+		// Try to create wallet from seed first
+		wallet = xrpl.Wallet.fromSeed(settings.seed);
+	} catch (error) {
+		// If that fails, try to create from mnemonic
+		try {
+			wallet = xrpl.Wallet.fromMnemonic(settings.seed);
+		} catch (mnemonicError) {
+			console.log('❌ Error: Invalid seed or mnemonic format');
+			console.log('Please provide either:');
+			console.log('1. A valid XRPL seed (starts with "s")');
+			console.log('2. A valid mnemonic phrase (12 words)');
+			return;
+		}
+	}
 	client = new xrpl.Client(settings.network);
 	await client.connect();
 
+	// First pass: collect all unique holders and count their NFTs
 	for (const n of nfts) {
 		if (blacklist.includes(n.Owner)) {
 			continue;
 		}
 		if (!holders[n.Owner]) {
-			if (checked.includes(n.Owner)) continue;
-			checked.push(n.Owner);
-			if (await checkTrustline(n.Owner) === false) continue;
-			holders[n.Owner] = 1;
-			holderCount++;
-			splitShare++;
-			continue;
+			holders[n.Owner] = 0; // Initialize holder
 		}
-		holders[n.Owner]++;
-		splitShare++;
+		holders[n.Owner]++; // Count NFTs per holder
 	}
-	var share = settings.airdropTotal / splitShare;
-	share = share.toFixed(6);
+	
+	// Second pass: check trustlines and filter
+	var finalHolders = {};
+	var checked = [];
+	var totalNFTs = 0;
+	for (const [address, nftCount] of Object.entries(holders)) {
+		if (checked.includes(address)) continue;
+		checked.push(address);
+		if (await checkTrustline(address) === false) continue;
+		finalHolders[address] = nftCount;
+		totalNFTs += nftCount;
+		holderCount++;
+	}
+	
+	// Each holder gets XDX tokens equal to their NFT count
 	console.log(`There are ${holderCount} holders of NFTs in the collection (After Blacklist and no TrustLine removals)`);
-	console.log(`There are ${splitShare} NFTs to be divided by, meaning each NFT will receive ${share} of ${settings.currencyCode}`);
+	console.log(`Total NFTs to distribute: ${totalNFTs}`);
+	console.log(`Each holder will receive XDX tokens equal to their NFT count`);
 
 	
 
@@ -65,8 +88,8 @@ const runAirdrop = async () => {
 	for (const line of account.result.lines) {
 		if (line.currency === settings.currencyCode) balance = parseFloat(line.balance);
 	}
-	if (balance <= settings.airdropTotal) {
-		console.log(`Sorry but you do not have enough to cover the airdrop. You have ${balance} and need ${settings.airdropTotal} ${settings.currencyCode} with enough XRP to cover transactions too`);
+	if (balance < totalNFTs) {
+		console.log(`Sorry but you do not have enough to cover the airdrop. You have ${balance} ${settings.currencyCode} and need ${totalNFTs} ${settings.currencyCode} (1 per NFT) with enough XRP to cover transactions too`);
 		return;
 	}
 
@@ -74,10 +97,10 @@ const runAirdrop = async () => {
 	// Iterate through the holders and send them their share
 	var completed = 0
 	var failed = 0;
-	for (const [key, value] of Object.entries(holders)) {
-		var drops = value * share;
+	for (const [key, value] of Object.entries(finalHolders)) {
+		var drops = value; // XDX tokens equal to NFT count
 		drops = drops.toFixed(6)
-		payouts[key] = { held: value, share: drops, status: "pending" };
+		payouts[key] = { nftsHeld: value, xdxReceived: drops, status: "pending" };
 		try {
 			const prepared = await client.autofill({
 				"TransactionType": "Payment",
@@ -107,7 +130,7 @@ const runAirdrop = async () => {
 			failed++;
 			completed++;
 		}
-		console.log(`Processed ${completed} / ${Object.entries(holders).length} transactions`);
+		console.log(`Processed ${completed} / ${Object.entries(finalHolders).length} transactions`);
 	}
 	// Disconnect from XRPL
 	await client.disconnect();
@@ -127,7 +150,6 @@ const checkTrustline = async (wallet) => {
         account: wallet,
 		ledger_index: "current"
       });
-	  console.log(response)
       if (response.result.lines.length < 1) return false
       for (const line of response.result.lines) {
           if (line.currency === settings.currencyCode) return true

@@ -1,16 +1,13 @@
 {
 	"settings": {
-		"seed": "sEd***********",
-		"airdropTotal": 100,
-		"tokenIssuer": "",
-		"currencyCode": "",
-		"nftIssuer": "issueraddress",
+		"seed": "satisfy grid dilemma notable wealth crack timber bronze blue punch guilt share",
+		"airdropTotal": 102,
+		"tokenIssuer": "rMJAXYsbNzhwp7FfYnAsYP5ty3R9XnurPo",
+		"currencyCode": "XDX",
+		"nftIssuer": "rBKRjtYdxJkFdnbbk2u2JWh4ZUyszGXrTR",
 		"taxon": 0,
-		"name": "Collection Name",
-		"network": "wss://NETWORK"
+		"name": "XDX Airdrop to NFT Holders",
+		"network": "wss://xrplcluster.com"
 	},
-	"blacklist": [
-		"r*********",
-		"r*********"
-	]
+	"blacklist": []
 }

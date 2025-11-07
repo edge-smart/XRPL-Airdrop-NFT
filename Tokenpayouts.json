@@ -1,0 +1,92 @@
+{
+    "rww2AZLgG3eDEekAKbLL8Kib7PTqPQqSyD": {
+        "nftsHeld": 1,
+        "xdxReceived": "1.000000",
+        "status": "success",
+        "tx": "8303FB8587A2993F65BE3493F42982F188BBDE67A0A4CF0F46D00F4672CF1459"
+    },
+    "rHxBqfWz9CxGpyAfm9mU4N88tnX4zuVTz7": {
+        "nftsHeld": 2,
+        "xdxReceived": "2.000000",
+        "status": "success",
+        "tx": "E37D03AA180156BA9A1FBD71077E263119A3931DF7D472DB2E14800DACFBB428"
+    },
+    "r4z4JMke3YbSZ6ZLYvx3Cntb3fcTtqVY2z": {
+        "nftsHeld": 1,
+        "xdxReceived": "1.000000",
+        "status": "success",
+        "tx": "9F770754A3E12BCBC34B540707878BD3B7D6B37664071A2BFCCEAD61E943EC20"
+    },
+    "rUoAF3hZwincR29qrVZXE28Tw6cqdf5SJq": {
+        "nftsHeld": 2,
+        "xdxReceived": "2.000000",
+        "status": "success",
+        "tx": "07B941B2C83497ACD8B1FAE9683963B9521BADDEFCB754B4F7B7C5B35A231696"
+    },
+    "rnMQe4HE7m93TBYakzg2k37TMa4UApBaP1": {
+        "nftsHeld": 3,
+        "xdxReceived": "3.000000",
+        "status": "success",
+        "tx": "B6F35713740F11A74F84CB59962AABFCD7813DA20D701A68E4219D0D8351B615"
+    },
+    "rUo8QfLnqpwxWhUq61nXGncrBoxhmSE7ma": {
+        "nftsHeld": 1,
+        "xdxReceived": "1.000000",
+        "status": "success",
+        "tx": "CCA3BBABFA74B835735838336847E2C6B4FD177AB7AF5FF3377E2D2701EA8963"
+    },
+    "r4utw3NQQQHTQ4UKQxAoPHMsGMBHguK2CW": {
+        "nftsHeld": 4,
+        "xdxReceived": "4.000000",
+        "status": "success",
+        "tx": "A8E9AD433D728BCF6349E78833422EDAE609D22642D68AD33F1112C63BCAE25F"
+    },
+    "rPSRDrrfCpjfjq22MsxsSSCCQVC23dSRHq": {
+        "nftsHeld": 10,
+        "xdxReceived": "10.000000",
+        "status": "success",
+        "tx": "A592964491E6261BBF8869491B1DA747A44AE875DE36B2935C1CD8B2AF4B106B"
+    },
+    "r4TcNpqKfVKF5P8EknYJGN4TztvfCcVVW7": {
+        "nftsHeld": 36,
+        "xdxReceived": "36.000000",
+        "status": "success",
+        "tx": "BA073B4BF1A0EED0466CFAF0A619D1D79CF971BC2327313938123A68C064A4AD"
+    },
+    "rPnYfcSefx3C9z7LDWGMnLavdLoCKRDQJs": {
+        "nftsHeld": 25,
+        "xdxReceived": "25.000000",
+        "status": "success",
+        "tx": "F18C4262BBFF337D503A0E1C550B3198D1B94293283E5E3120AB826CF6791D37"
+    },
+    "rs8jF2y4spzfibtSbaQdtC2pRv4m1bZJwh": {
+        "nftsHeld": 8,
+        "xdxReceived": "8.000000",
+        "status": "success",
+        "tx": "BEACDE90F2C8A499F434A633B2FAF499E97DF3C83988AB7D5C3A868EE7D94EBE"
+    },
+    "rfeMZbiGxoy36msL96v3LvPvftR4CLHzzY": {
+        "nftsHeld": 4,
+        "xdxReceived": "4.000000",
+        "status": "success",
+        "tx": "67E77CA621BA899FF376B86145126BD8FC2459D496E449CE6E5BCACC9DBC84AC"
+    },
+    "rpDhP2JSy1LuJhYXhZmKJiiXnNx1kEHTcw": {
+        "nftsHeld": 1,
+        "xdxReceived": "1.000000",
+        "status": "success",
+        "tx": "D050CE9602E0F02CAE2412A2E8DC789A16BD2F4337880F2253FDDFA1B36AA903"
+    },
+    "rwpUZ5uF2LWhZdU4FxhoEdU8KTSYRwy7e8": {
+        "nftsHeld": 1,
+        "xdxReceived": "1.000000",
+        "status": "success",
+        "tx": "45CBB86BBFFB10B393787DD2084257F4A72E4795A7C6FABBDF37DE9705FE8CAC"
+    },
+    "rBKRjtYdxJkFdnbbk2u2JWh4ZUyszGXrTR": {
+        "nftsHeld": 1,
+        "xdxReceived": "1.000000",
+        "status": "success",
+        "tx": "80FA7FFF7C6D462FB5DFDD46817A70573231B33304FDE2C949FC71650ACB4299"
+    }
+}
